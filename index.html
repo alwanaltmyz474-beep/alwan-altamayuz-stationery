@@ -33,9 +33,7 @@
       </a>
 
       <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
-        <a href="#products">المنتجات</a>
-        <a href="#printing">خدمات الطباعة</a>
-        <a href="#bundles">الباقات</a>
+        <a href="#printing">أسعار الطباعة والتغليف</a>
         <a href="#why">مميزاتنا</a>
         <a href="#location">موقعنا</a>
       </nav>
@@ -73,22 +71,22 @@
         </p>
 
         <div class="hero-ctas">
-          <a href="#products" class="btn btn-primary">تصفّح المنتجات</a>
-          <a href="#printing" class="btn btn-outline">اطلب خدمة طباعة وتغليف</a>
+          <a href="#printing" class="btn btn-primary">أسعار الطباعة والتغليف</a>
+          <a href="#location" class="btn btn-outline">تواصل معنا / موقعنا</a>
         </div>
 
         <div class="hero-stats">
           <div class="stat-item">
-            <strong>+500</strong>
-            <span>صنف مدرسي ومكتبي</span>
+            <strong>10 أوراق / ريال</strong>
+            <span>طباعة وتصوير أبيض وأسود A4</span>
           </div>
           <div class="stat-item">
-            <strong>A3 / A4</strong>
-            <span>طباعة وتصوير بدقة عالية</span>
+            <strong>ورقتان / ريال</strong>
+            <span>طباعة ملون A4</span>
           </div>
           <div class="stat-item">
-            <strong>خدمة سريعة</strong>
-            <span>تجهيز فوري لطلبات المدارس</span>
+            <strong>تغليف حديد</strong>
+            <span>مقاسات سلك 9 حتى 32</span>
           </div>
         </div>
       </div>
@@ -170,90 +168,39 @@
     </div>
   </section>
 
-  <!-- Product Catalog -->
-  <section class="section" id="products">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="section-tag">الأقسام والمنتجات</span>
-          <h2>تصفّح تشكيلة ألوان التميز</h2>
-        </div>
-        <p>اختر القسم أو ابحث عن الأداة التي تحتاجها، وأضفها للسلة لإرسال طلبك جاهزاً للاستلام أو التوصيل.</p>
-      </div>
-
-      <div class="catalog-toolbar">
-        <div class="category-pills" id="categoryPills"></div>
-        <div class="search-sort">
-          <input type="search" id="searchInput" class="search-input" placeholder="ابحث عن قلم، دفتر، آلة حاسبة..." />
-          <select id="sortSelect" class="select-input" aria-label="ترتيب المنتجات">
-            <option value="featured">الأكثر طلباً</option>
-            <option value="price-asc">الأقل سعراً</option>
-            <option value="price-desc">الأعلى سعراً</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="product-grid" id="productGrid"></div>
-      <p class="note-bar" id="currencyNote"></p>
-    </div>
-  </section>
-
   <!-- Printing & Student Services -->
   <section class="section section-alt" id="printing">
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="section-tag">خدمات الطلاب والطباعة</span>
-          <h2>حاسبة تكلفة الطباعة والتغليف</h2>
+          <span class="section-tag">الأسعار الرسمية المعتمدة</span>
+          <h2>حاسبة وأسعار الطباعة والتغليف</h2>
         </div>
-        <p>احسب التكلفة التقديرية لملفاتك وأبحاثك فوراً، وأضف طلب الطباعة مباشرة إلى سلة الطلبات.</p>
+        <p>طباعة وتصوير <strong>أبيض وأسود 10 أوراق بريال</strong>، و<strong>الملون ورقتان بريال</strong> — مع جدول أسعار تغليف الحديد والشطرطون وخدمات الطلاب كاملةً.</p>
       </div>
 
       <div class="printing-grid">
         <div class="calc-card">
           <div class="form-grid">
+            <div class="field full">
+              <label for="printServiceType">نوع الطباعة / التصوير / الورق</label>
+              <select id="printServiceType"></select>
+            </div>
             <div class="field">
-              <label for="printPages">عدد الصفحات</label>
-              <input type="number" id="printPages" min="1" max="2000" value="20" />
+              <label for="printPages">عدد الأوراق / الصفحات</label>
+              <input type="number" id="printPages" min="1" max="5000" value="10" />
             </div>
             <div class="field">
               <label for="printCopies">عدد النسخ</label>
               <input type="number" id="printCopies" min="1" max="200" value="1" />
             </div>
-            <div class="field">
-              <label for="printSize">مقاس الورق</label>
-              <select id="printSize">
-                <option value="A4" selected>A4 (مستندات وأبحاث)</option>
-                <option value="A5">A5 (ملخصات وكتيبات)</option>
-                <option value="A3">A3 (مخططات وبوسترات)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="printColor">نوع الطباعة</label>
-              <select id="printColor">
-                <option value="bw" selected>أبيض وأسود</option>
-                <option value="color">ملون عالي الدقة</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="printSides">الأوجه</label>
-              <select id="printSides">
-                <option value="single" selected>وجه واحد</option>
-                <option value="double">وجهين (توفير ورق)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="printBinding">التجليد والتغليف</label>
-              <select id="printBinding">
-                <option value="none">بدون تغليف</option>
-                <option value="spiral" selected>سلك حلزوني مع غلاف شفاف</option>
-                <option value="thermal">تغليف حراري / تلصيق</option>
-                <option value="folder">ملف عرض فاخر</option>
-              </select>
+            <div class="field full">
+              <label for="printBinding">التغليف (حديد / شطرطون / حراري)</label>
+              <select id="printBinding"></select>
             </div>
             <div class="field full">
               <label for="printNote">ملاحظات إضافية (اسم الملف، ترتيب معين، لون الغلاف...)</label>
-              <input type="text" id="printNote" placeholder="مثال: بحث فيزياء — غلاف أزرق، تسليم اليوم مساءً" />
+              <input type="text" id="printNote" placeholder="مثال: ملخص رياضيات — تغليف سلك رقم 14" />
             </div>
           </div>
         </div>
@@ -262,7 +209,7 @@
           <h3>ملخص طلب الطباعة</h3>
           <div class="receipt-lines" id="receiptLines"></div>
           <div class="receipt-total">
-            <span>التكلفة التقديرية</span>
+            <span>التكلفة الإجمالية</span>
             <strong id="printTotal">0</strong>
           </div>
           <div class="receipt-actions">
@@ -275,20 +222,39 @@
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Bundles -->
-  <section class="section" id="bundles">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="section-tag">عروض التوفير</span>
-          <h2>باقات جاهزة لكل مرحلة دراسية</h2>
+      <!-- Official Price Tables -->
+      <div class="price-tables-grid">
+        <div class="price-list-card">
+          <h3>أسعار الطباعة والتصوير</h3>
+          <table class="price-table">
+            <thead>
+              <tr><th>الخدمة</th><th>السعر</th></tr>
+            </thead>
+            <tbody id="printPriceTableBody"></tbody>
+          </table>
         </div>
-        <p>باقات مجمّعة بعناية توفر عليك الوقت والتكلفة وتغطي أساسيات الفصل الدراسي كاملة.</p>
+
+        <div class="price-list-card">
+          <h3>أسعار تغليف الحديد والشطرطون</h3>
+          <table class="price-table">
+            <thead>
+              <tr><th>رقم السلك / النوع</th><th>السعر</th></tr>
+            </thead>
+            <tbody id="bindingPriceTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="price-list-card">
+          <h3>الخدمات الطلابية والنسخ</h3>
+          <table class="price-table">
+            <thead>
+              <tr><th>الخدمة</th><th>السعر / طلب</th></tr>
+            </thead>
+            <tbody id="extraServicesTableBody"></tbody>
+          </table>
+        </div>
       </div>
-      <div class="bundles-grid" id="bundlesGrid"></div>
     </div>
   </section>
 
@@ -416,19 +382,18 @@
         <div>
           <h4>روابط سريعة</h4>
           <ul class="footer-links">
-            <li><a href="#products">تصفّح المنتجات</a></li>
-            <li><a href="#printing">حاسبة الطباعة والتغليف</a></li>
-            <li><a href="#bundles">باقات التوفير</a></li>
+            <li><a href="#printing">أسعار الطباعة والتغليف</a></li>
+            <li><a href="#why">مميزاتنا</a></li>
             <li><a href="#location">الموقع وأوقات العمل</a></li>
           </ul>
         </div>
         <div>
-          <h4>أبرز الأقسام</h4>
+          <h4>أبرز الخدمات</h4>
           <ul class="footer-links">
-            <li><a href="#products" data-jump-cat="مدرسية">أدوات مدرسية</a></li>
-            <li><a href="#products" data-jump-cat="أقلام">أقلام وتلوين</a></li>
-            <li><a href="#products" data-jump-cat="هندسة">هندسة وعلمية</a></li>
-            <li><a href="#products" data-jump-cat="فنون">فنون ورسم</a></li>
+            <li><a href="#printing">طباعة وتصوير A4 / A3</a></li>
+            <li><a href="#printing">تغليف الحديد والشطرطون</a></li>
+            <li><a href="#printing">تغليف حراري A4 / A3</a></li>
+            <li><a href="#printing">كتابة CV وبحوث ومطويات</a></li>
           </ul>
         </div>
       </div>
