@@ -29,50 +29,8 @@
     return `<svg viewBox="0 0 140 124" width="126" height="112" aria-hidden="true">${shapes[kind] || shapes.notebook}</svg>`;
   }
 
-  const PRODUCTS = [
-    { id: "p1", name: "آلة حاسبة علمية متقدمة", cat: "هندسة", price: 65, popular: 10, badge: "الأكثر طلباً", desc: "شاشة عرض طبيعية مناسبة لطلاب الثانوي والجامعة.", bg: "#ECFDF5", art: artSvg("calc", "#0D9488", "#C68B2C") },
-    { id: "p2", name: "طقم أقلام جيل ألوان التميز (12 لوناً)", cat: "أقلام", price: 24, popular: 9, badge: "مميز", desc: "حبر ناعم سريع الجفاف للمذاكرة والتدوين والتخطيط.", bg: "#EFF6FF", art: artSvg("pens", "#2563EB", "#0D9488") },
-    { id: "p3", name: "دفتر سلك جامعي 200 ورقة مقسّم", cat: "دفاتر", price: 18, popular: 9, badge: "جديد", desc: "ورق سميك مريح للعين ومقاوم لتسرّب الحبر.", bg: "#FEF3C7", art: artSvg("notebook", "#0F1E36", "#C68B2C") },
-    { id: "p4", name: "طقم هندسة معدني كامل مع فرجار", cat: "هندسة", price: 28, popular: 8, badge: "أصلي", desc: "مثلثات ومنقلة ومسطرة وفرجار داخل علبة متينة.", bg: "#F1F5F9", art: artSvg("geometry", "#0D9488", "#2563EB") },
-    { id: "p5", name: "ألوان أكريليك احترافية 18 أنبوباً", cat: "فنون", price: 42, popular: 8, badge: "للمبدعين", desc: "تغطية غنية وثابتة للوحات القماش والمشاريع الفنية.", bg: "#FFF1F2", art: artSvg("paint", "#E11D48", "#FDE68A") },
-    { id: "p6", name: "رزمة ورق طباعة A4 (500 ورقة / 80 جم)", cat: "دفاتر", price: 22, popular: 10, badge: "اقتصادي", desc: "بياض ناصع ومناسب للطباعة على الوجهين بدون انحشار.", bg: "#F8FAFC", art: artSvg("paper", "#0F1E36", "#C68B2C") },
-    { id: "p7", name: "طقم أقلام تحديد هايلايتر باستيل (6 ألوان)", cat: "أقلام", price: 16, popular: 9, badge: "مفضل الطلاب", desc: "ألوان هادئة تبرز المعلومات دون إخفاء النص.", bg: "#ECFDF5", art: artSvg("pens", "#F59E0B", "#EC4899") },
-    { id: "p8", name: "كراسة رسم اسكتش A4 ورق خشن", cat: "فنون", price: 19, popular: 7, badge: "جودة عالية", desc: "مثالية للرصاص والفحم والألوان الخشبية والمائية.", bg: "#FEF9C3", art: artSvg("notebook", "#C68B2C", "#0F1E36") },
-    { id: "p9", name: "منظم مكتب متعدد الأدراج", cat: "مكتبية", price: 35, popular: 7, badge: "مرتّب", desc: "يجمع الأقلام والملاحظات والدبابيس في مكان أنيق.", bg: "#EFF6FF", art: artSvg("organizer", "#0F1E36", "#0D9488") },
-    { id: "p10", name: "مقلمة مدرسية واسعة بسحاب مزدوج", cat: "مدرسية", price: 21, popular: 8, badge: "عملي", desc: "خامة متينة تتسع لكامل أقلام وأدوات اليوم الدراسي.", bg: "#FFF1F2", art: artSvg("bag", "#E11D48", "#FAF8F4") },
-    { id: "p11", name: "دفتر ورق بياني ومربعات للرياضيات", cat: "هندسة", price: 11, popular: 6, badge: "علمي", desc: "طباعة دقيقة للمحاور والرسوم البيانية والهندسية.", bg: "#ECFDF5", art: artSvg("paper", "#0D9488", "#0F1E36") },
-    { id: "p12", name: "مجموعة ملفات وحافظات أوراق شفافة (20 قطعة)", cat: "مكتبية", price: 15, popular: 7, badge: "توفير", desc: "تحفظ الملخصات والأوراق المهمة من التلف والغبار.", bg: "#F1F5F9", art: artSvg("paper", "#2563EB", "#94A3B8") },
-  ];
-
-  const BUNDLES = [
-    {
-      id: "b1",
-      tag: "الأكثر اختياراً",
-      name: "باقة الطالب الأساسي",
-      price: 59,
-      oldPrice: 78,
-      featured: false,
-      items: ["4 دفاتر مدرسية متينة", "طقم أقلام جاف وأزرق + رصاص", "مبراة + ممحاة + مسطرة 30 سم", "مقلمة مدرسية عملية"],
-    },
-    {
-      id: "b2",
-      tag: "أفضل قيمة",
-      name: "باقة الجامعة والبحوث",
-      price: 119,
-      oldPrice: 148,
-      featured: true,
-      items: ["آلة حاسبة علمية متقدمة", "دفتر سلك جامعي 200 ورقة", "هايلايتر باستيل + أقلام تدوين", "قسيمة طباعة وتجليد سلك (25 ورقة)"],
-    },
-    {
-      id: "b3",
-      tag: "للفنون والإبداع",
-      name: "باقة المبدع والفنان",
-      price: 89,
-      oldPrice: 112,
-      featured: false,
-      items: ["ألوان أكريليك 18 لوناً", "كراسة رسم اسكتش A4 فاخرة", "طقم فرش متنوعة المقاسات", "أقلام تخطيط وتحديد سوداء"],
-    },
-  ];
+  // قائمة المنتجات (مفرّغة حالياً — ستُضاف المنتجات الحقيقية تدريجياً هنا)
+  const PRODUCTS = [];
 
   let activeCat = "الكل";
   let cart = [];
@@ -117,11 +75,14 @@
       waLink.href = `https://wa.me/${waNum}?text=${encodeURIComponent(`السلام عليكم، أود الاستفسار من ${CFG.storeName}`)}`;
     }
     $("#mapsLink").href = CFG.mapsUrl || "#";
-    $("#currencyNote").textContent = CFG.currencyNote || "";
+    const noteEl = $("#currencyNote");
+    if (noteEl) noteEl.textContent = CFG.currencyNote || "";
   }
 
   function renderCategories() {
-    $("#categoryPills").innerHTML = CATEGORIES.map(
+    const pills = $("#categoryPills");
+    if (!pills) return;
+    pills.innerHTML = CATEGORIES.map(
       (c) => `<button type="button" class="cat-pill ${c.id === activeCat ? "active" : ""}" data-cat="${c.id}">${c.label}</button>`
     ).join("");
     $$(".cat-pill").forEach((btn) =>
@@ -134,8 +95,10 @@
   }
 
   function renderProducts() {
-    const q = ($("#searchInput").value || "").trim().toLowerCase();
-    const sort = $("#sortSelect").value;
+    const grid = $("#productGrid");
+    if (!grid) return;
+    const q = ($("#searchInput")?.value || "").trim().toLowerCase();
+    const sort = $("#sortSelect")?.value || "featured";
     let list = PRODUCTS.filter((p) => (activeCat === "الكل" ? true : p.cat === activeCat));
     if (q) {
       list = list.filter((p) => (p.name + " " + p.desc + " " + p.cat).toLowerCase().includes(q));
@@ -143,8 +106,6 @@
     if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
     else if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
     else list.sort((a, b) => b.popular - a.popular);
-
-    const grid = $("#productGrid");
     if (!list.length) {
       grid.innerHTML = `<div class="empty-state">لم نجد منتجات مطابقة لبحثك. جرّب كلمة أخرى أو اختر قسم "الكل".</div>`;
       return;
@@ -179,60 +140,70 @@
     );
   }
 
-  function renderBundles() {
-    $("#bundlesGrid").innerHTML = BUNDLES.map(
-      (b) => `
-      <article class="bundle-card ${b.featured ? "featured" : ""}">
-        <span class="bundle-tag">${b.tag}</span>
-        <h3>${b.name}</h3>
-        <div class="bundle-price">${b.price} <small>${CUR}</small> <s>${b.oldPrice} ${CUR}</s></div>
-        <ul class="bundle-list">
-          ${b.items.map((it) => `<li>${it}</li>`).join("")}
-        </ul>
-        <button type="button" class="btn ${b.featured ? "btn-accent" : "btn-primary"} btn-block" data-bundle-id="${b.id}">
-          أضف الباقة للسلة
-        </button>
-      </article>`
-    ).join("");
+  // Official Printing & Binding Options + Tables
+  function initPrintingUI() {
+    const printServices = CFG.printServices || [];
+    const bindingOptions = CFG.bindingOptions || [];
+    const extraServices = CFG.extraServices || [];
 
-    $$("[data-bundle-id]").forEach((btn) =>
+    $("#printServiceType").innerHTML = printServices
+      .map((s) => `<option value="${s.id}">${s.label}</option>`)
+      .join("");
+
+    $("#printBinding").innerHTML = bindingOptions
+      .map((b) => `<option value="${b.key}">${b.label}${b.price > 0 ? ` (${b.price} ${CUR})` : ""}</option>`)
+      .join("");
+
+    $("#printPriceTableBody").innerHTML = printServices
+      .map((s) => `<tr><td>${s.short}</td><td><span class="price-badge">${s.display}</span></td></tr>`)
+      .join("");
+
+    $("#bindingPriceTableBody").innerHTML = bindingOptions
+      .filter((b) => b.key !== "none")
+      .map((b) => `<tr><td>${b.label}</td><td><span class="price-badge">${b.price} ${CUR}</span></td></tr>`)
+      .join("");
+
+    $("#extraServicesTableBody").innerHTML = extraServices
+      .map(
+        (srv) => `
+        <tr>
+          <td>${srv.name}<br/><small style="color:var(--muted);font-size:11px;">${srv.unit}</small></td>
+          <td>
+            <span class="price-badge">${srv.price} ${CUR}</span>
+            <button type="button" class="srv-add-btn" data-srv-id="${srv.id}">+ أضف</button>
+          </td>
+        </tr>`
+      )
+      .join("");
+
+    $$("[data-srv-id]").forEach((btn) =>
       btn.addEventListener("click", () => {
-        const b = BUNDLES.find((x) => x.id === btn.dataset.bundleId);
-        if (b) addToCart({ id: b.id, name: b.name, price: b.price, meta: "باقة توفير" });
+        const srv = extraServices.find((x) => x.id === btn.dataset.srvId);
+        if (srv) addToCart({ id: srv.id, name: srv.name, price: srv.price, meta: srv.unit });
       })
     );
   }
 
-  // Printing Calculator
   function calcPrinting() {
+    const printServices = CFG.printServices || [];
+    const bindingOptions = CFG.bindingOptions || [];
+    const srvId = $("#printServiceType").value;
     const pages = Math.max(1, parseInt($("#printPages").value || "1", 10));
     const copies = Math.max(1, parseInt($("#printCopies").value || "1", 10));
-    const size = $("#printSize").value;
-    const color = $("#printColor").value;
-    const sides = $("#printSides").value;
     const bindingKey = $("#printBinding").value;
     const note = ($("#printNote").value || "").trim();
 
-    const rates = CFG.printingRates || {
-      bwSingle: { A4: 0.5, A5: 0.35, A3: 1.5 },
-      colorSingle: { A4: 1.5, A5: 1.0, A3: 4.0 },
-      duplexMultiplier: 1.7,
-      binding: { none: { label: "بدون تغليف", price: 0 } },
-    };
+    const srv = printServices.find((x) => x.id === srvId) || { short: "A4 أبيض وأسود", price: 0.1, display: "10 أوراق بريال" };
+    const bindObj = bindingOptions.find((x) => x.key === bindingKey) || { label: "بدون تغليف", price: 0 };
 
-    const unitBase = color === "color" ? rates.colorSingle[size] : rates.bwSingle[size];
-    const perCopyPages = sides === "double" ? Math.ceil(pages / 2) * unitBase * rates.duplexMultiplier : pages * unitBase;
-    const bindObj = rates.binding[bindingKey] || { label: "بدون تغليف", price: 0 };
-    const printCost = perCopyPages * copies;
-    const bindCost = bindObj.price * copies;
+    const printCost = Math.round(pages * copies * srv.price * 100) / 100;
+    const bindCost = Math.round(bindObj.price * copies * 100) / 100;
     const total = Math.round((printCost + bindCost) * 100) / 100;
 
-    const colorLabel = color === "color" ? "ملون" : "أبيض وأسود";
-    const sidesLabel = sides === "double" ? "وجهين" : "وجه واحد";
-
     $("#receiptLines").innerHTML = `
-      <div class="r-line"><span>المقاس واللون</span><strong>${size} • ${colorLabel}</strong></div>
-      <div class="r-line"><span>الصفحات × النسخ</span><strong>${pages} صفحة × ${copies} (${sidesLabel})</strong></div>
+      <div class="r-line"><span>النوع</span><strong>${srv.short}</strong></div>
+      <div class="r-line"><span>السعر</span><strong>${srv.display}</strong></div>
+      <div class="r-line"><span>الكمية</span><strong>${pages} ورقة × ${copies} نسخة</strong></div>
       <div class="r-line"><span>تكلفة الطباعة</span><strong>${fmt(printCost)}</strong></div>
       <div class="r-line"><span>التغليف (${bindObj.label})</span><strong>${fmt(bindCost)}</strong></div>
     `;
@@ -240,11 +211,11 @@
 
     return {
       total,
-      summary: `طباعة ${size} ${colorLabel} (${sidesLabel}) — ${pages} صفحة × ${copies} نسخة — ${bindObj.label}${note ? ` — ملاحظة: ${note}` : ""}`,
+      summary: `${srv.short} (${srv.display}) — ${pages} ورقة × ${copies} نسخة — ${bindObj.label}${note ? ` — ملاحظة: ${note}` : ""}`,
     };
   }
 
-  ["#printPages", "#printCopies", "#printSize", "#printColor", "#printSides", "#printBinding", "#printNote"].forEach((s) => {
+  ["#printServiceType", "#printPages", "#printCopies", "#printBinding", "#printNote"].forEach((s) => {
     $(s).addEventListener("input", calcPrinting);
     $(s).addEventListener("change", calcPrinting);
   });
@@ -397,8 +368,8 @@
   });
 
   // Search / sort / footer category jumps
-  $("#searchInput").addEventListener("input", renderProducts);
-  $("#sortSelect").addEventListener("change", renderProducts);
+  $("#searchInput")?.addEventListener("input", renderProducts);
+  $("#sortSelect")?.addEventListener("change", renderProducts);
   $$("[data-jump-cat]").forEach((a) =>
     a.addEventListener("click", () => {
       activeCat = a.dataset.jumpCat;
@@ -437,7 +408,7 @@
   applyConfig();
   renderCategories();
   renderProducts();
-  renderBundles();
+  initPrintingUI();
   calcPrinting();
   renderCartBadge();
 })();
