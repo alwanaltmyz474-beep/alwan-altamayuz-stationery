@@ -1331,6 +1331,22 @@ img, svg {
   gap: 10px;
 }
 
+.tax-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--line-strong);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.tb-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .subtotal-row {
   display: flex;
   justify-content: space-between;
