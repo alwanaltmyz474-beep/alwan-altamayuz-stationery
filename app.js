@@ -1,6 +1,8 @@
 (() => {
   const CFG = window.STORE_CONFIG || {};
   const CUR = CFG.currency || "ر.س";
+  const VAT_RATE = typeof CFG.vatRate === "number" ? CFG.vatRate : 0.15;
+  const VAT_LABEL = CFG.vatLabel || `ضريبة القيمة المضافة (${Math.round(VAT_RATE * 100)}%)`;
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => Array.from(document.querySelectorAll(s));
 
@@ -198,7 +200,9 @@
 
     const printCost = Math.round(pages * copies * srv.price * 100) / 100;
     const bindCost = Math.round(bindObj.price * copies * 100) / 100;
-    const total = Math.round((printCost + bindCost) * 100) / 100;
+    const subTotal = Math.round((printCost + bindCost) * 100) / 100;
+    const vatAmount = Math.round(subTotal * VAT_RATE * 100) / 100;
+    const grandTotal = Math.round((subTotal + vatAmount) * 100) / 100;
 
     $("#receiptLines").innerHTML = `
       <div class="r-line"><span>النوع</span><strong>${srv.short}</strong></div>
@@ -206,11 +210,15 @@
       <div class="r-line"><span>الكمية</span><strong>${pages} ورقة × ${copies} نسخة</strong></div>
       <div class="r-line"><span>تكلفة الطباعة</span><strong>${fmt(printCost)}</strong></div>
       <div class="r-line"><span>التغليف (${bindObj.label})</span><strong>${fmt(bindCost)}</strong></div>
+      <div class="r-line"><span>المجموع قبل الضريبة</span><strong>${fmt(subTotal)}</strong></div>
+      <div class="r-line"><span>${VAT_LABEL}</span><strong>${fmt(vatAmount)}</strong></div>
     `;
-    $("#printTotal").textContent = fmt(total);
+    $("#printTotal").textContent = fmt(grandTotal);
 
     return {
-      total,
+      subTotal,
+      vatAmount,
+      total: grandTotal,
       summary: `${srv.short} (${srv.display}) — ${pages} ورقة × ${copies} نسخة — ${bindObj.label}${note ? ` — ملاحظة: ${note}` : ""}`,
     };
   }
@@ -225,7 +233,7 @@
     addToCart({
       id: `print-${Date.now()}`,
       name: "طلب طباعة وتغليف مخصص",
-      price: res.total,
+      price: res.subTotal,
       meta: res.summary,
     });
     openCart();
@@ -233,7 +241,7 @@
 
   $("#copyPrintOrderBtn").addEventListener("click", async () => {
     const res = calcPrinting();
-    const txt = `السلام عليكم، أرغب بطلب طباعة من ${CFG.storeName}:\n${res.summary}\nالتكلفة التقديرية: ${fmt(res.total)}`;
+    const txt = `السلام عليكم، أرغب بطلب طباعة من ${CFG.storeName}:\n${res.summary}\nالمجموع قبل الضريبة: ${fmt(res.subTotal)}\n${VAT_LABEL}: ${fmt(res.vatAmount)}\nالإجمالي شامل الضريبة: ${fmt(res.total)}`;
     try {
       await navigator.clipboard.writeText(txt);
       showToast("تم نسخ تفاصيل طلب الطباعة ✓");
@@ -261,15 +269,17 @@
     const box = $("#cartItems");
     if (!cart.length) {
       box.innerHTML = `<div class="empty-state" style="padding:28px 14px;">السلة فارغة حالياً.<br/>أضف منتجات أو طلب طباعة لتبدأ.</div>`;
+      if ($("#cartPreTax")) $("#cartPreTax").textContent = fmt(0);
+      if ($("#cartVat")) $("#cartVat").textContent = fmt(0);
       $("#cartSubtotal").textContent = fmt(0);
       return;
     }
 
-    let total = 0;
+    let subTotal = 0;
     box.innerHTML = cart
       .map((item, idx) => {
-        const sub = item.price * item.qty;
-        total += sub;
+        const sub = Math.round(item.price * item.qty * 100) / 100;
+        subTotal += sub;
         return `
         <div class="cart-item">
           <div>
@@ -289,7 +299,12 @@
       })
       .join("");
 
-    $("#cartSubtotal").textContent = fmt(total);
+    subTotal = Math.round(subTotal * 100) / 100;
+    const vat = Math.round(subTotal * VAT_RATE * 100) / 100;
+    const grand = Math.round((subTotal + vat) * 100) / 100;
+    if ($("#cartPreTax")) $("#cartPreTax").textContent = fmt(subTotal);
+    if ($("#cartVat")) $("#cartVat").textContent = fmt(vat);
+    $("#cartSubtotal").textContent = fmt(grand);
 
     $$("[data-inc]").forEach((b) =>
       b.addEventListener("click", () => {
@@ -319,8 +334,10 @@
   function buildOrderText() {
     const customer = ($("#orderCustomer").value || "").trim();
     const lines = cart.map((x) => `• ${x.name} (×${x.qty}) — ${fmt(x.price * x.qty)}${x.meta && x.id.startsWith("print-") ? `\n  ${x.meta}` : ""}`);
-    const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
-    return `السلام عليكم، طلب جديد من موقع ${CFG.storeName} (${CFG.district}):\n${customer ? `العميل: ${customer}\n` : ""}\n${lines.join("\n")}\n\nالإجمالي التقديري: ${fmt(total)}`;
+    const subTotal = Math.round(cart.reduce((s, x) => s + x.price * x.qty, 0) * 100) / 100;
+    const vat = Math.round(subTotal * VAT_RATE * 100) / 100;
+    const grand = Math.round((subTotal + vat) * 100) / 100;
+    return `السلام عليكم، طلب جديد من موقع ${CFG.storeName} (${CFG.district}):\n${customer ? `العميل: ${customer}\n` : ""}\n${lines.join("\n")}\n\nالمجموع قبل الضريبة: ${fmt(subTotal)}\n${VAT_LABEL}: ${fmt(vat)}\nالإجمالي شامل الضريبة: ${fmt(grand)}`;
   }
 
   function openCart() {
